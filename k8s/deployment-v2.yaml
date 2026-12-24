@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: obs-sandbox
-          image: <REGISTRY>/observability-sandbox:v2.0.0
+          image: 2909122026/observability-sandbox:v2.0.0
           ports:
             - containerPort: 8080
           env:
