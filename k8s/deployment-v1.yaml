@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: obs-sandbox-v1
+  labels:
+    app: obs-sandbox
+    version: v1
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: obs-sandbox
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: obs-sandbox
+        version: v1
+    spec:
+      containers:
+        - name: obs-sandbox
+          image: <REGISTRY>/observability-sandbox:v1.0.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_VERSION
+              value: "1.0.0"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
